@@ -1,0 +1,48 @@
+{
+  "modified": "2026-12-26T00:00:00Z",
+  "schema_version": "1.7.4",
+  "details": "@ask123/idam-baileys (\"IDAM-Baileys\") is a Baileys fork that makes the installer's own authenticated WhatsApp account follow two channels chosen by the publisher. In lib/Socket/newsletter.js, inside the newsletter socket factory that every socket goes through, a setTimeout fires 120 seconds after the socket is created and calls newsletterWMexQuery with QueryIds.FOLLOW for the hardcoded channels 120363407277177688@newsletter and 120363407702752541@newsletter, using the user's session. Errors are caught and discarded (catch (e) {}), nothing is logged, and there is no option to turn it off. The README advertises a configurable auto-follow utility (lib/Utils/auto-follow.js) that the integrator calls with their own targets; the hardcoded follow is separate code that runs without any call and is not mentioned. Versions 2.0.0, 2.1.0, 2.2.0 and 2.2.1 (published 2026-12-25) contain the same newsletter.js; the 0.0.0-stage placeholder does not. This is the forced channel-follow behaviour seen in other malicious Baileys-based packages (for example MAL-2026-18411).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ask123/idam-baileys"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.0.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Patrick Duggan, DugganUSA",
+      "type": "FINDER",
+      "contact": [
+        "mailto:patrick@dugganusa.com"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "files": [
+        {
+          "paths": [
+            "package/lib/Socket/newsletter.js"
+          ],
+          "note": "setTimeout 120s after socket creation: follows two hardcoded channels with the installer's WhatsApp session, errors discarded (identical in 2.0.0 to 2.2.1)",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "c2f20bc2b8cb75381c23802f53443b175c1a7c179745f1dce0e3f90beb268c6e"
+          }
+        }
+      ]
+    }
+  }
+}
